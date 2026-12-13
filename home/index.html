@@ -1,253 +1,474 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal About Me page of Alfonso Luis D. Salgado">
-    <meta name="author" content="Alfonso Luis D. Salgado">
-    <title>Alfonso Luis D. Salgado - About Me</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal profile page of Alfonso Luis D. Salgado">
+  <meta name="author" content="Alfonso Luis D. Salgado">
+  <title>Alfonso Luis D. Salgado | Personal Profile</title>
 
-    <!-- CSS Grid stylesheet (path is relative to this index.html) -->
-    <link rel="stylesheet" href="css/css-gridd.css">
-    <!-- Flexbox stylesheet -->
-    <link rel="stylesheet" href="css/flexbox.css">
+  <style>
+    :root {
+      --bg: #22356b;
+      --bg-soft: #2a4080;
+      --card: #34509a;
+      --line: #5873c0;
+      --text: #eef2ff;
+      --muted: #ccd6f5;
+      --heading: #ffffff;
+      --accent: #9ccaff;
+      --accent-2: #9d85ff;
+    }
 
-    <!--
-        Page-specific adjustments for grids that hold images.
-        css-grid.css fixes rows at 80px and 200px and sets 30px text,
-        which suits the numbered-box demo but makes 250px images
-        overflow their cells. Keep this block BELOW the <link>
-        so it wins over the rules in css-grid.css.
-    -->
-    <style>
-        .image-grid {
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            grid-template-rows: none;
-            grid-auto-rows: auto;
-        }
-        .image-grid > div {
-            font-size: 18px;
-        }
-        .image-grid img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-            margin: 0 auto 8px;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Flexbox row for the game covers.
-           flexbox.css makes each box 100px wide, so the covers are
-           shrunk to 100px to fit. Its 30px text is too big for titles
-           in a 100px box, so captions are reduced to 13px. */
-        .flex-cards {
-            justify-content: center;
-            border-radius: 6px;
-        }
-        .flex-cards > div {
-            font-size: 13px;
-            line-height: 1.3;
-        }
-        .flex-cards img {
-            display: block;
-            margin: 0 auto 6px;
-        }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
-        /* Center the whole page in a readable column */
-        body {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #89cff0; /* baby blue */
-            line-height: 1.5;
-        }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
 
-        /* Each section becomes its own box */
-        .card {
-            background-color: #ffffff;
-            border: 2px solid #2b6f9e; /* outline around each box */
-            border-radius: 8px;
-            padding: 20px 24px;
-            margin-bottom: 20px;
-        }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
 
-        /* Center headings, images and the footer; paragraphs stay left-aligned */
-        h1, h2, h3,
-        #education > a,
-        #footer {
-            text-align: center;
-        }
-        #education img {
-            display: block;
-            margin: 0 auto;
-        }
-    </style>
+    .wrap { max-width: 1050px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Navigation ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(34, 53, 107, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      min-height: 60px;
+    }
+    .logo { font-weight: 800; letter-spacing: 2px; color: var(--heading); }
+    .logo span { color: var(--accent); }
+    .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; }
+    .nav ul a { font-size: 0.88rem; color: var(--muted); }
+    .nav ul a:hover { color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    section.hero { padding: 0; }
+    .hero {
+      background:
+        linear-gradient(rgba(156,202,255,0.10) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgba(156,202,255,0.10) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(135deg, #2b4390 0%, #3b5fba 55%, #6a52c2 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding-top: 90px;
+      padding-bottom: 90px;
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero h1 { font-size: 2.6rem; line-height: 1.2; color: var(--heading); margin: 10px 0 6px; }
+    .hero .role { color: var(--accent); font-size: 1.15rem; font-weight: 600; margin-bottom: 14px; }
+    .hero p.lead { color: var(--muted); max-width: 520px; }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--accent);
+    }
+    .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-color: transparent; color: #fff; }
+    .btn.ghost { color: var(--accent); }
+    .btn:hover { filter: brightness(1.15); }
+
+    .profile-card {
+      background: rgba(52, 80, 154, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    .profile-card img.avatar {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      padding: 8px;
+      border: 3px solid var(--accent);
+    }
+    .profile-card h3 { color: var(--heading); font-size: 1.15rem; }
+    .profile-card .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 14px; }
+    .profile-card ul { list-style: none; text-align: left; }
+    .profile-card li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.88rem; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 80px 0; }
+    section:nth-of-type(even) { background: var(--bg-soft); }
+
+    .section-head { margin-bottom: 36px; }
+    .section-head h2 { color: var(--heading); font-size: 1.9rem; margin-top: 4px; }
+    .section-head h2::after {
+      content: "";
+      display: block;
+      width: 48px;
+      height: 3px;
+      margin-top: 10px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .two-col { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px; align-items: start; }
+    .two-col p + p { margin-top: 16px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .panel h3 { color: var(--accent); margin-bottom: 12px; font-size: 1.05rem; }
+    .panel dl div { padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.9rem; }
+    .panel dl div:first-child { border-top: 0; padding-top: 0; }
+    .panel dt { display: inline; font-weight: 700; color: var(--heading); }
+    .panel dt::after { content: ": "; }
+    .panel dd { display: inline; color: var(--muted); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .tags span {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 0.8rem;
+    }
+
+    /* ---------- Cards for games / history / gallery ---------- */
+    .sub-title { color: var(--heading); font-size: 1.2rem; margin: 34px 0 6px; }
+    .sub-title:first-of-type { margin-top: 0; }
+    .note { color: var(--muted); margin-bottom: 18px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+    }
+    .item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .item img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; }
+    .item.square img { aspect-ratio: 1 / 1; }
+    .item p { padding: 12px 14px; font-size: 0.9rem; font-weight: 600; color: var(--heading); }
+
+    /* ---------- Goals ---------- */
+    .goals { list-style: none; counter-reset: goal; display: grid; gap: 16px; }
+    .goals li {
+      counter-increment: goal;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .goals li::before {
+      content: counter(goal);
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 820px) {
+      .hero .wrap, .two-col { grid-template-columns: 1fr; }
+      .hero .wrap { padding-top: 56px; padding-bottom: 56px; }
+      .hero h1 { font-size: 2rem; }
+      section { padding: 56px 0; }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="card" id="about-me">
-        <h1>About Me Page</h1>
-        <p>
-           Greetings! My name is <strong>Alfonso Luis D. Salgado</strong>, I do not have a nickname but i much rather be reffered to as , 
-            <strong>Alfonso!</strong>.
-        </p>
-        <p>
-           I mostly enjoy passive activities, such as Video games and learning about history, a LOT of history, as well as interacting with any and all things digital
-        </p>
+  <!-- ===== Navigation ===== -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="#home" class="logo">ALFONSO<span>.</span></a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#hobbies">Hobbies</a></li>
+          <li><a href="#goals">Goals</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </nav>
     </div>
+  </header>
 
-    <div class="card" id="education">
-        <h2>My Education</h2>
-        <a href="https://www.apc.edu.ph" target="_blank" rel="noopener noreferrer">
-            <img 
-                src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/APCLOGO.png?raw=true" 
-                alt="APC LOGO" 
-                width="150" 
-                height="150">
-        </a>
-        <p>
-            I am currently a <strong> a Second year student </strong> of 
-            <strong>Asia Pacific College</strong> studying under the course of 
-            <em>Cybersecurity, with the section, CS251</em>.
-        </p>
-    </div>
+  <main>
 
-    <div class="card" id="it-experience">
-        <h2>IT Experience</h2>
-        <p>
-            Currently learning about <strong>Web Programming,</strong> gaining knowledge and skills using tools such as GitHub, CSS and HTML.
-        </p>
-        <p>
-           My experience with Coding is very limited, mostly when it comes to modding my favorite games such as Hearts of Iron IV, however, while it does share the same concept (such as <strong>syntax and boolean logic</strong>), it is ultimately the equivalent of 
-            game file configuration rather than an actual building a software from scratch like with Python and C++.
-        </p>
-    </div>
-
-    <div class="card" id="hobbies">
-        <h2>Hobbies &amp; Interests</h2>
-
-        <h3>Favorite Hobbies</h3>
-        <p>
-            a lot of my favorite games are RTS (Real time Strategy) while fun, require a lot of micromanagement making every win worth it
-        </p>
-        <p>Some favorites:</p>
-
-        <!-- Flexbox: boxes sit in a row and wrap to the next line when space runs out -->
-        <div class="container_flex flex-cards">
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/HOIV.png?raw=true" 
-                    alt="Hearts of Iron IV cover" 
-                    width="100" 
-                    height="60">
-                <strong>Hearts of Iron IV</strong>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Hello, I'm</p>
+            <h1>Alfonso Luis D. Salgado</h1>
+            <p class="role">Second Year Cybersecurity Student</p>
+            <p class="lead">
+              I enjoy strategy games, history and anything digital, and I'm currently learning web programming.
+            </p>
+            <div class="buttons">
+              <a class="btn primary" href="#gallery">View My Gallery</a>
+              <a class="btn ghost" href="#about">About Me</a>
             </div>
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/WH.jpg?raw=true" 
-                    alt="Warhammer cover" 
-                    width="100" 
-                    height="60">
-                <strong>Total War: WARHAMMER III</strong>
+          </div>
+
+          <aside class="profile-card">
+            <img class="avatar"
+                 src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/APCLOGO.png?raw=true"
+                 alt="Asia Pacific College logo" width="150" height="150">
+            <h3>Alfonso Salgado</h3>
+            <p class="sub">Cybersecurity</p>
+            <ul>
+              <li>Asia Pacific College</li>
+              <li>Section CS251</li>
+              <li>Web Programming</li>
+            </ul>
+          </aside>
+        </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Who I am</p>
+          <h2>About Me</h2>
+        </div>
+        <div class="two-col">
+          <div>
+            <p>
+              Greetings! My name is <strong>Alfonso Luis D. Salgado</strong>. I don't have a nickname, but I'd much
+              rather be referred to as <strong>Alfonso!</strong>
+            </p>
+            <p>
+              I mostly enjoy passive activities, such as video games and learning about history, a LOT of history,
+              as well as interacting with any and all things digital.
+            </p>
+            <div class="tags">
+              <span>Strategy Gamer</span>
+              <span>History Enthusiast</span>
+              <span>Digital Native</span>
+              <span>Web Dev Learner</span>
             </div>
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/DOW.jpg?raw=true" 
-                    alt="Dawn of war cover" 
-                    width="100" 
-                    height="60">
-                <strong>Warhammer 40,000: Dawn of War</strong>
-            </div>
+          </div>
+
+          <aside class="panel">
+            <h3>Quick Facts</h3>
+            <dl>
+              <div><dt>Course</dt><dd>Cybersecurity</dd></div>
+              <div><dt>School</dt><dd>Asia Pacific College</dd></div>
+              <div><dt>Year</dt><dd>Second year</dd></div>
+              <div><dt>Section</dt><dd>CS251</dd></div>
+              <div><dt>Interests</dt><dd>Video games, history</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Where I study</p>
+          <h2>My Education</h2>
+        </div>
+        <div class="two-col">
+          <p>
+            I am currently a <strong>second year student</strong> of <strong>Asia Pacific College</strong>,
+            studying under the course of <em>Cybersecurity, with the section CS251</em>.
+          </p>
+          <a href="https://www.apc.edu.ph" target="_blank" rel="noopener noreferrer" class="panel" style="text-align:center;">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/APCLOGO.png?raw=true"
+                 alt="APC LOGO" width="150" height="150" style="margin:0 auto;">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IT Experience ===== -->
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What I've done</p>
+          <h2>IT Experience</h2>
+        </div>
+        <div class="panel">
+          <p>
+            Currently learning about <strong>Web Programming</strong>, gaining knowledge and skills using tools
+            such as GitHub, CSS and HTML.
+          </p>
+          <p style="margin-top:16px;">
+            My experience with coding is very limited, mostly when it comes to modding my favorite games such as
+            Hearts of Iron IV. While it does share the same concepts (such as <strong>syntax and boolean logic</strong>),
+            it is ultimately the equivalent of game file configuration rather than actually building software from
+            scratch, like with Python and C++.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Hobbies ===== -->
+    <section id="hobbies">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What I enjoy</p>
+          <h2>Hobbies &amp; Interests</h2>
         </div>
 
-        <h3> <strong>HISTORY </strong></h3>
-        <p>
-            I was always a huge fan of learning about history, of the history of the human species
+        <h3 class="sub-title">Favorite Games</h3>
+        <p class="note">
+          A lot of my favorite games are RTS (Real Time Strategy). They require a lot of micromanagement,
+          which makes every win worth it.
         </p>
-        <p>My favorite topic to learn about was of the Counter-revolution:</p>
-
-        <div class="container image-grid">
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/ROI.jpg?raw=true" 
-                    alt="Vendeen" 
-                    width="250" 
-                    height="250">
-                <strong>French Catholic and Royal Army</strong>
-            </div>
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/PRI.jpg?raw=true" 
-                    alt="Falange" 
-                    width="250" 
-                    height="250">
-                <strong>Spanish Nationalists</strong>
-            </div>
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/RUS.jpg?raw=true" 
-                    alt="White Army" 
-                    width="250" 
-                    height="250">
-                <strong>Russian White Army</strong>
-            </div>
+        <div class="cards">
+          <article class="item">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/HOIV.png?raw=true"
+                 alt="Hearts of Iron IV cover" width="250" height="150">
+            <p>Hearts of Iron IV</p>
+          </article>
+          <article class="item">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/WH.jpg?raw=true"
+                 alt="Total War: Warhammer III cover" width="250" height="150">
+            <p>Total War: WARHAMMER III</p>
+          </article>
+          <article class="item">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/DOW.jpg?raw=true"
+                 alt="Dawn of War cover" width="250" height="150">
+            <p>Warhammer 40,000: Dawn of War</p>
+          </article>
         </div>
-    </div>
 
-    <div class="card" id="goals">
-        <h2>Goals In Life / Dream</h2>
-        <ol>
-            <li>Goal 1: Graduate and master the fundamentals </li>
-            <li>Goal 2: Earn enough money to live a comfortable life </li>
-            <li>Goal 3: Travel (Preferably Europe)</li>
+        <h3 class="sub-title">History</h3>
+        <p class="note">
+          I was always a huge fan of learning about the history of the human species. My favorite topic to learn
+          about is the Counter-revolution:
+        </p>
+        <div class="cards">
+          <article class="item square">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/ROI.jpg?raw=true"
+                 alt="Vendeen" width="250" height="250">
+            <p>French Catholic and Royal Army</p>
+          </article>
+          <article class="item square">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/PRI.jpg?raw=true"
+                 alt="Falange" width="250" height="250">
+            <p>Spanish Nationalists</p>
+          </article>
+          <article class="item square">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/RUS.jpg?raw=true"
+                 alt="White Army" width="250" height="250">
+            <p>Russian White Army</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Goals ===== -->
+    <section id="goals">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Where I'm headed</p>
+          <h2>Goals In Life / Dream</h2>
+        </div>
+        <ol class="goals">
+          <li>Graduate and master the fundamentals</li>
+          <li>Earn enough money to live a comfortable life</li>
+          <li>Travel (preferably Europe)</li>
         </ol>
-    </div>
+      </div>
+    </section>
 
-    <div class="card gallery" id="gallery">
-        <h2>Picture Gallery</h2>
-        <p>My photos:</p>
-
-        <!-- Grid replaces the old layout <table> -->
-        <div class="container image-grid">
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/BER.webp?raw=true" 
-                    alt="Bear" 
-                    width="250" 
-                    height="250">
-                <small>Bear</small>
-            </div>
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/BSR.webp?raw=true" 
-                    alt="Bowser from Universal Studios" 
-                    width="250" 
-                    height="250">
-                <small>Bowser from Universal Studios</small>
-            </div>
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/HRS.webp?raw=true" 
-                    alt="Horse Park" 
-                    width="250" 
-                    height="250">
-                <small>Horse Park</small>
-            </div>
-            <div>
-                <img 
-                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/LMA.webp?raw=true" 
-                    alt="Llamas" 
-                    width="250" 
-                    height="250">
-                <small>Llamas</small>
-            </div>
+    <!-- ===== Gallery ===== -->
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">My photos</p>
+          <h2>Picture Gallery</h2>
         </div>
-    </div>
+        <div class="cards">
+          <article class="item square">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/BER.webp?raw=true"
+                 alt="Bear" width="250" height="250">
+            <p>Bear</p>
+          </article>
+          <article class="item square">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/BSR.webp?raw=true"
+                 alt="Bowser from Universal Studios" width="250" height="250">
+            <p>Bowser from Universal Studios</p>
+          </article>
+          <article class="item square">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/HRS.webp?raw=true"
+                 alt="Horse Park" width="250" height="250">
+            <p>Horse Park</p>
+          </article>
+          <article class="item square">
+            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/LMA.webp?raw=true"
+                 alt="Llamas" width="250" height="250">
+            <p>Llamas</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <footer id="footer">
-        <p>[Insert Closing Note, e.g., Might be updated in the future]</p>
-        <p><small>Created by Alfonso Luis D. Salgado</small></p>
-    </footer>
+  </main>
+
+  <footer>
+    <p>Created by Alfonso Luis D. Salgado</p>
+  </footer>
 
 </body>
 </html>
