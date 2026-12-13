@@ -1,35 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My first Vue page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal About Me page of Alfonso Luis D. Salgado">
+    <meta name="author" content="Alfonso Luis D. Salgado">
+    <title>Alfonso Luis D. Salgado - About Me</title>
+
+    <!-- CSS Grid stylesheet (path is relative to this index.html) -->
+    <link rel="stylesheet" href="css/css-gridd.css">
+    <!-- Flexbox stylesheet -->
+    <link rel="stylesheet" href="css/flexbox.css">
+
+    <!--
+        Page-specific adjustments for grids that hold images.
+        css-grid.css fixes rows at 80px and 200px and sets 30px text,
+        which suits the numbered-box demo but makes 250px images
+        overflow their cells. Keep this block BELOW the <link>
+        so it wins over the rules in css-grid.css.
+    -->
+    <style>
+        .image-grid {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-rows: none;
+            grid-auto-rows: auto;
+        }
+        .image-grid > div {
+            font-size: 18px;
+        }
+        .image-grid img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 8px;
+        }
+
+        /* Flexbox row for the game covers.
+           flexbox.css makes each box 100px wide, so the covers are
+           shrunk to 100px to fit. Its 30px text is too big for titles
+           in a 100px box, so captions are reduced to 13px. */
+        .flex-cards {
+            justify-content: center;
+            border-radius: 6px;
+        }
+        .flex-cards > div {
+            font-size: 13px;
+            line-height: 1.3;
+        }
+        .flex-cards img {
+            display: block;
+            margin: 0 auto 6px;
+        }
+
+        /* Center the whole page in a readable column */
+        body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #89cff0; /* baby blue */
+            line-height: 1.5;
+        }
+
+        /* Each section becomes its own box */
+        .card {
+            background-color: #ffffff;
+            border: 2px solid #2b6f9e; /* outline around each box */
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+        }
+
+        /* Center headings, images and the footer; paragraphs stay left-aligned */
+        h1, h2, h3,
+        #education > a,
+        #footer {
+            text-align: center;
+        }
+        #education img {
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
 </head>
 <body>
 
-<h1>Vue Example</h1>
+    <div class="card" id="about-me">
+        <h1>About Me Page</h1>
+        <p>
+           Greetings! My name is <strong>Alfonso Luis D. Salgado</strong>, I do not have a nickname but i much rather be reffered to as , 
+            <strong>Alfonso!</strong>.
+        </p>
+        <p>
+           I mostly enjoy passive activities, such as Video games and learning about history, a LOT of history, as well as interacting with any and all things digital
+        </p>
+    </div>
 
-<p>The message below is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
+    <div class="card" id="education">
+        <h2>My Education</h2>
+        <a href="https://www.apc.edu.ph" target="_blank" rel="noopener noreferrer">
+            <img 
+                src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/APCLOGO.png?raw=true" 
+                alt="APC LOGO" 
+                width="150" 
+                height="150">
+        </a>
+        <p>
+            I am currently a <strong> a Second year student </strong> of 
+            <strong>Asia Pacific College</strong> studying under the course of 
+            <em>Cybersecurity, with the section, CS251</em>.
+        </p>
+    </div>
 
-<div id="app">
-  {{ message }}
-</div>
+    <div class="card" id="it-experience">
+        <h2>IT Experience</h2>
+        <p>
+            Currently learning about <strong>Web Programming,</strong> gaining knowledge and skills using tools such as GitHub, CSS and HTML.
+        </p>
+        <p>
+           My experience with Coding is very limited, mostly when it comes to modding my favorite games such as Hearts of Iron IV, however, while it does share the same concept (such as <strong>syntax and boolean logic</strong>), it is ultimately the equivalent of 
+            game file configuration rather than an actual building a software from scratch like with Python and C++.
+        </p>
+    </div>
 
-<!-- Vue 3 from a CDN -->
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <div class="card" id="hobbies">
+        <h2>Hobbies &amp; Interests</h2>
 
-<script>
-  // Create the Vue app and attach it to <div id="app">
-  const app = Vue.createApp({
-    data() {
-      return {
-        message: "Hello World!"
-      };
-    }
-  });
+        <h3>Favorite Hobbies</h3>
+        <p>
+            a lot of my favorite games are RTS (Real time Strategy) while fun, require a lot of micromanagement making every win worth it
+        </p>
+        <p>Some favorites:</p>
 
-  app.mount("#app");
-</script>
+        <!-- Flexbox: boxes sit in a row and wrap to the next line when space runs out -->
+        <div class="container_flex flex-cards">
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/HOIV.png?raw=true" 
+                    alt="Hearts of Iron IV cover" 
+                    width="100" 
+                    height="60">
+                <strong>Hearts of Iron IV</strong>
+            </div>
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/WH.jpg?raw=true" 
+                    alt="Warhammer cover" 
+                    width="100" 
+                    height="60">
+                <strong>Total War: WARHAMMER III</strong>
+            </div>
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/DOW.jpg?raw=true" 
+                    alt="Dawn of war cover" 
+                    width="100" 
+                    height="60">
+                <strong>Warhammer 40,000: Dawn of War</strong>
+            </div>
+        </div>
+
+        <h3> <strong>HISTORY </strong></h3>
+        <p>
+            I was always a huge fan of learning about history, of the history of the human species
+        </p>
+        <p>My favorite topic to learn about was of the Counter-revolution:</p>
+
+        <div class="container image-grid">
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/ROI.jpg?raw=true" 
+                    alt="Vendeen" 
+                    width="250" 
+                    height="250">
+                <strong>French Catholic and Royal Army</strong>
+            </div>
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/PRI.jpg?raw=true" 
+                    alt="Falange" 
+                    width="250" 
+                    height="250">
+                <strong>Spanish Nationalists</strong>
+            </div>
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/RUS.jpg?raw=true" 
+                    alt="White Army" 
+                    width="250" 
+                    height="250">
+                <strong>Russian White Army</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" id="goals">
+        <h2>Goals In Life / Dream</h2>
+        <ol>
+            <li>Goal 1: Graduate and master the fundamentals </li>
+            <li>Goal 2: Earn enough money to live a comfortable life </li>
+            <li>Goal 3: Travel (Preferably Europe)</li>
+        </ol>
+    </div>
+
+    <div class="card gallery" id="gallery">
+        <h2>Picture Gallery</h2>
+        <p>My photos:</p>
+
+        <!-- Grid replaces the old layout <table> -->
+        <div class="container image-grid">
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/BER.webp?raw=true" 
+                    alt="Bear" 
+                    width="250" 
+                    height="250">
+                <small>Bear</small>
+            </div>
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/BSR.webp?raw=true" 
+                    alt="Bowser from Universal Studios" 
+                    width="250" 
+                    height="250">
+                <small>Bowser from Universal Studios</small>
+            </div>
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/HRS.webp?raw=true" 
+                    alt="Horse Park" 
+                    width="250" 
+                    height="250">
+                <small>Horse Park</small>
+            </div>
+            <div>
+                <img 
+                    src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/LMA.webp?raw=true" 
+                    alt="Llamas" 
+                    width="250" 
+                    height="250">
+                <small>Llamas</small>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer">
+        <p>[Insert Closing Note, e.g., Might be updated in the future]</p>
+        <p><small>Created by Alfonso Luis D. Salgado</small></p>
+    </footer>
 
 </body>
 </html>
