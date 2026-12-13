@@ -218,6 +218,18 @@
       font-size: 0.9rem;
     }
 
+
+    /* ---------- Vue helpers ---------- */
+    [v-cloak] { display: none; }   /* hides {{ }} until Vue is ready */
+    button.btn { background: transparent; font: inherit; font-weight: 600; cursor: pointer; margin-bottom: 20px; }
+    .greeter { margin-top: 28px; padding: 18px 20px; border: 1px dashed var(--line); border-radius: 12px; }
+    .greeter label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+    .greeter input {
+      width: 100%; max-width: 320px; padding: 9px 12px; border-radius: 6px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit;
+    }
+    .greeter p { margin-top: 10px; color: var(--heading); font-weight: 600; }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 820px) {
       .hero .wrap, .two-col { grid-template-columns: 1fr; }
@@ -247,15 +259,15 @@
     </div>
   </header>
 
-  <main>
+  <main id="app" v-cloak>
 
     <!-- ===== Hero ===== -->
     <section class="hero" id="home">
         <div class="wrap">
           <div>
             <p class="eyebrow">Hello, I'm</p>
-            <h1>Alfonso Luis D. Salgado</h1>
-            <p class="role">Second Year Cybersecurity Student</p>
+            <h1>{{ fullName }}</h1>
+            <p class="role">{{ role }}</p>
             <p class="lead">
               I enjoy strategy games, history and anything digital, and I'm currently learning web programming.
             </p>
@@ -298,21 +310,20 @@
               as well as interacting with any and all things digital.
             </p>
             <div class="tags">
-              <span>Strategy Gamer</span>
-              <span>History Enthusiast</span>
-              <span>Digital Native</span>
-              <span>Web Dev Learner</span>
+              <span v-for="tag in tags" :key="tag">{{ tag }}</span>
+            </div>
+
+            <div class="greeter">
+              <label for="visitor">Type your name (this uses v-model):</label>
+              <input id="visitor" type="text" v-model="visitor" placeholder="Your name">
+              <p>{{ greeting }}</p>
             </div>
           </div>
 
           <aside class="panel">
             <h3>Quick Facts</h3>
             <dl>
-              <div><dt>Course</dt><dd>Cybersecurity</dd></div>
-              <div><dt>School</dt><dd>Asia Pacific College</dd></div>
-              <div><dt>Year</dt><dd>Second year</dd></div>
-              <div><dt>Section</dt><dd>CS251</dd></div>
-              <div><dt>Interests</dt><dd>Video games, history</dd></div>
+              <div v-for="f in facts" :key="f.label"><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
             </dl>
           </aside>
         </div>
@@ -375,20 +386,9 @@
           which makes every win worth it.
         </p>
         <div class="cards">
-          <article class="item">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/HOIV.png?raw=true"
-                 alt="Hearts of Iron IV cover" width="250" height="150">
-            <p>Hearts of Iron IV</p>
-          </article>
-          <article class="item">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/WH.jpg?raw=true"
-                 alt="Total War: Warhammer III cover" width="250" height="150">
-            <p>Total War: WARHAMMER III</p>
-          </article>
-          <article class="item">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/DOW.jpg?raw=true"
-                 alt="Dawn of War cover" width="250" height="150">
-            <p>Warhammer 40,000: Dawn of War</p>
+          <article class="item" v-for="g in games" :key="g.name">
+            <img :src="g.img" :alt="g.alt" width="250" height="150">
+            <p>{{ g.name }}</p>
           </article>
         </div>
 
@@ -398,20 +398,9 @@
           about is the Counter-revolution:
         </p>
         <div class="cards">
-          <article class="item square">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/ROI.jpg?raw=true"
-                 alt="Vendeen" width="250" height="250">
-            <p>French Catholic and Royal Army</p>
-          </article>
-          <article class="item square">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/PRI.jpg?raw=true"
-                 alt="Falange" width="250" height="250">
-            <p>Spanish Nationalists</p>
-          </article>
-          <article class="item square">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/RUS.jpg?raw=true"
-                 alt="White Army" width="250" height="250">
-            <p>Russian White Army</p>
+          <article class="item square" v-for="h in history" :key="h.name">
+            <img :src="h.img" :alt="h.alt" width="250" height="250">
+            <p>{{ h.name }}</p>
           </article>
         </div>
       </div>
@@ -425,9 +414,7 @@
           <h2>Goals In Life / Dream</h2>
         </div>
         <ol class="goals">
-          <li>Graduate and master the fundamentals</li>
-          <li>Earn enough money to live a comfortable life</li>
-          <li>Travel (preferably Europe)</li>
+          <li v-for="goal in goals" :key="goal">{{ goal }}</li>
         </ol>
       </div>
     </section>
@@ -439,26 +426,13 @@
           <p class="eyebrow">My photos</p>
           <h2>Picture Gallery</h2>
         </div>
-        <div class="cards">
-          <article class="item square">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/BER.webp?raw=true"
-                 alt="Bear" width="250" height="250">
-            <p>Bear</p>
-          </article>
-          <article class="item square">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/BSR.webp?raw=true"
-                 alt="Bowser from Universal Studios" width="250" height="250">
-            <p>Bowser from Universal Studios</p>
-          </article>
-          <article class="item square">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/HRS.webp?raw=true"
-                 alt="Horse Park" width="250" height="250">
-            <p>Horse Park</p>
-          </article>
-          <article class="item square">
-            <img src="https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/LMA.webp?raw=true"
-                 alt="Llamas" width="250" height="250">
-            <p>Llamas</p>
+        <button class="btn ghost" type="button" @click="showGallery = !showGallery">
+          {{ showGallery ? 'Hide' : 'Show' }} photos
+        </button>
+        <div class="cards" v-show="showGallery">
+          <article class="item square" v-for="p in photos" :key="p.name">
+            <img :src="p.img" :alt="p.alt" width="250" height="250">
+            <p>{{ p.name }}</p>
           </article>
         </div>
       </div>
@@ -467,8 +441,67 @@
   </main>
 
   <footer>
-    <p>Created by Alfonso Luis D. Salgado, Thank you for Visiting! </p>
+    <p>Created by Alfonso Luis D. Salgado</p>
   </footer>
+
+
+  <!-- Vue 3 (loaded from a CDN) -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const base = "https://github.com/aldsalgado/webprog-CS251_IT253-html-Lessons-/blob/main/images/";
+
+    Vue.createApp({
+      data() {
+        return {
+          fullName: "Alfonso Luis D. Salgado",
+          role: "Second Year Cybersecurity Student",
+          visitor: "",
+          showGallery: true,
+
+          tags: ["Strategy Gamer", "History Enthusiast", "Digital Native", "Web Dev Learner"],
+
+          facts: [
+            { label: "Course",    value: "Cybersecurity" },
+            { label: "School",    value: "Asia Pacific College" },
+            { label: "Year",      value: "Second year" },
+            { label: "Section",   value: "CS251" },
+            { label: "Interests", value: "Video games, history" }
+          ],
+
+          games: [
+            { name: "Hearts of Iron IV",             img: base + "HOIV.png?raw=true", alt: "Hearts of Iron IV cover" },
+            { name: "Total War: WARHAMMER III",      img: base + "WH.jpg?raw=true",   alt: "Total War: Warhammer III cover" },
+            { name: "Warhammer 40,000: Dawn of War", img: base + "DOW.jpg?raw=true",  alt: "Dawn of War cover" }
+          ],
+
+          history: [
+            { name: "French Catholic and Royal Army", img: base + "ROI.jpg?raw=true", alt: "Vendeen" },
+            { name: "Spanish Nationalists",           img: base + "PRI.jpg?raw=true", alt: "Falange" },
+            { name: "Russian White Army",             img: base + "RUS.jpg?raw=true", alt: "White Army" }
+          ],
+
+          goals: [
+            "Graduate and master the fundamentals",
+            "Earn enough money to live a comfortable life",
+            "Travel (preferably Europe)"
+          ],
+
+          photos: [
+            { name: "Bear",                         img: base + "BER.webp?raw=true", alt: "Bear" },
+            { name: "Bowser from Universal Studios", img: base + "BSR.webp?raw=true", alt: "Bowser from Universal Studios" },
+            { name: "Horse Park",                   img: base + "HRS.webp?raw=true", alt: "Horse Park" },
+            { name: "Llamas",                       img: base + "LMA.webp?raw=true", alt: "Llamas" }
+          ]
+        };
+      },
+      computed: {
+        greeting() {
+          const name = this.visitor.trim();
+          return name ? "Welcome, " + name + "! Thanks for visiting." : "Welcome, guest!";
+        }
+      }
+    }).mount("#app");
+  </script>
 
 </body>
 </html>
